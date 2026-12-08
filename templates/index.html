@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Enterprise AI customer support assistant">
+    <title>Enterprise AI | Customer Support</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">E</div>
+            <div>
+                <h2>Enterprise<span>AI</span></h2>
+                <small>Customer Support</small>
+            </div>
+        </div>
+
+        <button class="new-chat-btn" onclick="clearChat()">
+            <span>＋</span> New Conversation
+        </button>
+
+        <div class="sidebar-section">
+            <p class="section-title">YOUR ASSISTANT</p>
+
+            <div class="assistant-card">
+                <div class="assistant-avatar">AI</div>
+                <div>
+                    <strong>Enterprise Support</strong>
+                    <small>Intelligent Assistant</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="online-indicator"></div>
+            <span>AI Support Online</span>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h3>Customer Support</h3>
+                <p>How can we assist you today?</p>
+            </div>
+
+            <div class="online-badge">
+                <span></span> Online
+            </div>
+        </header>
+
+        <section class="chat-area" id="chatArea">
+
+            <div class="welcome-screen" id="welcomeScreen">
+
+                <div class="welcome-icon">✦</div>
+
+                <p class="welcome-label">ENTERPRISE AI ASSISTANT</p>
+
+                <h1>How can we help<br>you today?</h1>
+
+                <p class="welcome-description">
+                    Get quick and intelligent answers to your questions.
+                    Our AI support assistant is here to help.
+                </p>
+
+                <div class="suggestions">
+
+                    <button onclick="sendSuggestion('How can I track my order?')">
+                        <span>📦</span>
+                        <div>
+                            <strong>Track an order</strong>
+                            <small>Get help with order tracking</small>
+                        </div>
+                    </button>
+
+                    <button onclick="sendSuggestion('What is your refund policy?')">
+                        <span>↩️</span>
+                        <div>
+                            <strong>Refund information</strong>
+                            <small>Learn about refunds</small>
+                        </div>
+                    </button>
+
+                    <button onclick="sendSuggestion('How can I contact customer support?')">
+                        <span>💬</span>
+                        <div>
+                            <strong>Contact support</strong>
+                            <small>Get customer assistance</small>
+                        </div>
+                    </button>
+
+                </div>
+            </div>
+
+            <div id="messages"></div>
+
+        </section>
+
+        <footer class="input-section">
+
+            <div class="input-container">
+
+                <textarea
+                    id="userInput"
+                    placeholder="Ask anything..."
+                    rows="1"
+                    maxlength="5000"
+                    aria-label="Your message"
+                ></textarea>
+
+                <button id="sendBtn" onclick="sendMessage()" aria-label="Send message">
+                    ➤
+                </button>
+
+            </div>
+
+            <p class="footer-note">
+                Powered by Enterprise AI · AI responses may require verification
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
